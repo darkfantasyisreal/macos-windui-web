@@ -28,7 +28,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
                     loading="lazy"
                     decoding="async"
                     {...props}
-                    className={`rounded-2xl border border-black/10 dark:border-white/10 shadow-lg my-4 w-full h-auto ${className || ""}`}
+                    className={`rounded-lg border border-border my-4 w-full h-auto ${className || ""}`}
                 />
             );
         },

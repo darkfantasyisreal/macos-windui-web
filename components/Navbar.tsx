@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ExternalLink, Menu, Moon, Sun, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import BrandName from "@/app/data/BrandName";
+import DocsQuickSearch from "@/components/DocsQuickSearch";
 
 interface NavLinkItem {
     text: string;
@@ -19,32 +20,29 @@ interface NavbarProps {
 
 export default function Navbar({ links }: NavbarProps) {
     const pathname = usePathname();
-    const [isDark, setIsDark] = useState(true);
-    const [isScrolled, setIsScrolled] = useState(false);
+    const [isDark, setIsDark] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
 
     useEffect(() => {
-        const getSaved = () => localStorage.getItem("theme");
-        const prefersDark = () =>
+        const saved = localStorage.getItem("theme");
+        const prefersDark =
             window.matchMedia &&
             window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-        // Default cleanly to dark macOS theme if user has no explicit preference
-        const saved = getSaved();
-        const shouldBeDark = saved ? saved === "dark" : prefersDark() || true;
+        const shouldBeDark = saved ? saved === "dark" : prefersDark;
         document.documentElement.classList.toggle("dark", shouldBeDark);
         setIsDark(shouldBeDark);
 
-        const handleScroll = () => setIsScrolled(window.scrollY > 16);
-        handleScroll();
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const onChange = (e: MediaQueryListEvent) => {
+            if (localStorage.getItem("theme") !== null) return;
+            document.documentElement.classList.toggle("dark", e.matches);
+            setIsDark(e.matches);
+        };
+        mq.addEventListener("change", onChange);
+        return () => mq.removeEventListener("change", onChange);
     }, []);
 
-    if (
-        pathname === "/playground" ||
-        pathname.startsWith("/playground/")
-    ) {
+    if (pathname === "/playground" || pathname.startsWith("/playground/")) {
         return null;
     }
 
@@ -55,72 +53,73 @@ export default function Navbar({ links }: NavbarProps) {
         setIsDark(next);
     };
 
-    const primaryLinks = links.filter((l) => l.url !== "/getting-started");
+    const navItems = links.filter((l) => l.url !== "/getting-started");
 
     return (
-        <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
-            <nav
-                aria-label="Primary"
-                className={`pointer-events-auto mx-auto max-w-6xl h-13 px-2.5 sm:px-3 rounded-full mac-glass flex items-center justify-between transition-all duration-300 ${
-                    isScrolled ? "shadow-xl" : "shadow-md"
-                }`}
-            >
-                <Link
-                    href="/"
-                    className="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full hover:bg-black/5 dark:hover:bg-white/8 transition-colors active:scale-[0.98]"
-                >
-                    <Logo className="h-6 w-6 shrink-0" />
-                    <span className="font-semibold text-[15px] tracking-tight text-foreground whitespace-nowrap">
-                        {BrandName}
-                    </span>
-                    <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-brand/12 text-brand border border-brand/20">
-                        v1.6.66
-                    </span>
-                </Link>
+        <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md">
+            <div className="mx-auto max-w-6xl h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-6 min-w-0">
+                    <Link
+                        href="/"
+                        className="flex items-center gap-2 shrink-0 text-foreground hover:opacity-85 transition-opacity"
+                    >
+                        <Logo className="h-6 w-6" />
+                        <span className="font-semibold text-[15px] tracking-tight whitespace-nowrap">
+                            {BrandName}
+                        </span>
+                        <span className="hidden sm:inline-block text-[11px] font-mono text-muted-foreground px-1.5 py-0.5 rounded bg-secondary border border-border">
+                            v1.6.66
+                        </span>
+                    </Link>
 
-                <div className="hidden md:flex items-center gap-1">
-                    {primaryLinks.map((link) => {
-                        const isExternal =
-                            link.external || link.url.startsWith("http");
-                        const active =
-                            !isExternal &&
-                            (pathname === link.url ||
-                                (link.url !== "/" &&
-                                    !link.url.includes("#") &&
-                                    pathname.startsWith(link.url)));
-                        return isExternal ? (
-                            <a
-                                key={link.url}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[13.5px] font-medium text-foreground/75 hover:text-foreground hover:bg-black/6 dark:hover:bg-white/10 transition-all active:scale-[0.97]"
-                            >
-                                {link.text}
-                                <ExternalLink className="h-3.5 w-3.5 opacity-60" />
-                            </a>
-                        ) : (
-                            <Link
-                                key={link.url}
-                                href={link.url}
-                                className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all active:scale-[0.97] ${
-                                    active
-                                        ? "bg-black/8 dark:bg-white/14 text-foreground"
-                                        : "text-foreground/75 hover:text-foreground hover:bg-black/6 dark:hover:bg-white/10"
-                                }`}
-                            >
-                                {link.text}
-                            </Link>
-                        );
-                    })}
+                    <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+                        {navItems.map((link) => {
+                            const isExternal =
+                                link.external || link.url.startsWith("http");
+                            const isCurrent =
+                                !isExternal &&
+                                !link.url.includes("#") &&
+                                (pathname === link.url ||
+                                    (link.url !== "/" &&
+                                        pathname.startsWith(link.url)));
+
+                            return isExternal ? (
+                                <a
+                                    key={link.url}
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+                                >
+                                    {link.text}
+                                    <ExternalLink className="h-3 w-3 opacity-60" />
+                                </a>
+                            ) : (
+                                <Link
+                                    key={link.url}
+                                    href={link.url}
+                                    aria-current={isCurrent ? "page" : undefined}
+                                    className={`px-2.5 py-1.5 rounded-md text-sm transition-colors ${
+                                        isCurrent
+                                            ? "font-semibold text-foreground bg-secondary"
+                                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/80"
+                                    }`}
+                                >
+                                    {link.text}
+                                </Link>
+                            );
+                        })}
+                    </nav>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
+                    <DocsQuickSearch compact />
+
                     <button
                         type="button"
                         onClick={toggleTheme}
-                        aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                        className="h-9 w-9 rounded-full flex items-center justify-center text-foreground/70 hover:text-foreground hover:bg-black/6 dark:hover:bg-white/10 transition-all active:scale-[0.94] cursor-pointer"
+                        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+                        className="h-8.5 w-8.5 rounded-lg border border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
                     >
                         {isDark ? (
                             <Sun className="h-4 w-4" />
@@ -130,18 +129,18 @@ export default function Navbar({ links }: NavbarProps) {
                     </button>
 
                     <Link
-                        href="/getting-started"
-                        className="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-full text-[13.5px] font-semibold bg-brand text-white hover:brightness-110 transition-all active:scale-[0.97] shadow-sm shadow-brand/30"
+                        href="/docs/windui"
+                        className="hidden sm:inline-flex items-center justify-center h-8.5 px-3.5 rounded-lg bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
                     >
-                        Get Script
+                        Read Docs
                     </Link>
 
                     <button
                         type="button"
                         onClick={() => setMobileOpen((v) => !v)}
-                        aria-label="Toggle Menu"
+                        aria-label="Toggle navigation menu"
                         aria-expanded={mobileOpen}
-                        className="md:hidden h-9 w-9 rounded-full flex items-center justify-center text-foreground/75 hover:text-foreground hover:bg-black/6 dark:hover:bg-white/10 transition-all cursor-pointer"
+                        className="md:hidden h-8.5 w-8.5 rounded-lg border border-border bg-background hover:bg-secondary text-foreground flex items-center justify-center cursor-pointer"
                     >
                         {mobileOpen ? (
                             <X className="h-4 w-4" />
@@ -150,11 +149,11 @@ export default function Navbar({ links }: NavbarProps) {
                         )}
                     </button>
                 </div>
-            </nav>
+            </div>
 
             {mobileOpen && (
-                <div className="pointer-events-auto md:hidden mx-auto max-w-6xl mt-2 p-2 rounded-3xl mac-glass flex flex-col gap-1">
-                    {primaryLinks.map((link) => {
+                <div className="md:hidden border-t border-border bg-background px-4 py-3 flex flex-col gap-1">
+                    {navItems.map((link) => {
                         const isExternal =
                             link.external || link.url.startsWith("http");
                         return isExternal ? (
@@ -164,7 +163,7 @@ export default function Navbar({ links }: NavbarProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setMobileOpen(false)}
-                                className="flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-medium text-foreground/85 hover:bg-black/6 dark:hover:bg-white/10"
+                                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-foreground/85 hover:bg-secondary"
                             >
                                 <span>{link.text}</span>
                                 <ExternalLink className="h-3.5 w-3.5 opacity-60" />
@@ -174,7 +173,7 @@ export default function Navbar({ links }: NavbarProps) {
                                 key={link.url}
                                 href={link.url}
                                 onClick={() => setMobileOpen(false)}
-                                className="px-4 py-2.5 rounded-2xl text-sm font-medium text-foreground/85 hover:bg-black/6 dark:hover:bg-white/10"
+                                className="px-3 py-2 rounded-lg text-sm text-foreground/85 hover:bg-secondary"
                             >
                                 {link.text}
                             </Link>
@@ -183,9 +182,9 @@ export default function Navbar({ links }: NavbarProps) {
                     <Link
                         href="/getting-started"
                         onClick={() => setMobileOpen(false)}
-                        className="mt-1 px-4 py-2.5 rounded-2xl text-sm font-semibold text-center bg-brand text-white"
+                        className="mt-1 px-3 py-2 rounded-lg text-sm font-semibold text-center bg-foreground text-background"
                     >
-                        Get Script
+                        Getting Started
                     </Link>
                 </div>
             )}

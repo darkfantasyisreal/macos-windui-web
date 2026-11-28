@@ -14,15 +14,16 @@ export const baseOptions: BaseLayoutProps & { links: NavLink[] } = {
         title: (
             <div className="flex flex-row items-center gap-2">
                 <Logo className="h-5 w-5" />
-                <span className="font-semibold text-[18px] tracking-tight max-sm:hidden">
+                <span className="font-semibold text-[16px] tracking-tight max-sm:hidden">
                     {BrandName}
                 </span>
             </div>
         ),
     },
     links: [
+        { text: "Docs", url: "/docs/windui", active: "nested-url" },
         { text: "Showcase", url: "/#showcase" },
-        { text: "Documentation", url: "/docs/windui", active: "nested-url" },
+        { text: "Examples", url: "/#examples" },
         { text: "Playground", url: "/playground/windui" },
         {
             text: "GitHub",

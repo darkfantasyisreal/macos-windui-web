@@ -20,10 +20,10 @@ export default function Layout({ children }: LayoutProps) {
                 component: <DocsNavbarWrapper />,
             }}
         >
-            <div className="flex flex-col flex-1">
+            <div className="flex flex-col flex-1 min-h-dvh bg-background">
                 <DocsSidebar />
-                <main className="flex-1 flex p-2 pt-0 mt-14 md:ml-60 dark:bg-neutral-900 bg-neutral-100">
-                    <div className="rounded-lg w-full bg-background border border-black/10 dark:border-0 overflow-hidden">
+                <main className="flex-1 mt-14 md:ml-64 bg-background">
+                    <div className="w-full max-w-4xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-10">
                         {children}
                     </div>
                 </main>
