@@ -1,0 +1,31 @@
+---
+title: 4-Direction Navigate Bar & EdgeHandle
+description: Zero-CanvasGroup Tahoe 26 3-island glass dock and draggable EditableImage bezel handles
+---
+
+![4-Direction Navigate Bar & Curved EdgeHandle](/windui/showcase/showcase-navbar-4dir.png)
+
+## Overview
+
+**NewForm Mode** replaces classic window chrome with a frameless macOS Sequoia canvas, a top-center 3-dot window handle (`• • •`), and a symmetric **3-Island Clean Satin-Crystal Navigate Bar** dockable to all 4 screen edges (`Bottom`, `Top`, `Left`, `Right`).
+
+- **Zero `CanvasGroup`s** on every dock island and handle — eliminating GPU FBO reallocation stutter during open/close.
+- **0.0% Idle CPU** — `RenderStepped` automatically pauses when lens motion settles.
+- **Draggable Curved `EdgeHandle`** — synthesized via `EditableImage` (with automatic 4× Retina PNG fallback). Hold `0.16s` or slide sideways along the screen bezel; sliding within `54px` of any corner organically morphs the handle into a **Quarter-Corner Curved Ear** with a `±45°` diagonal chevron.
+
+## Configuration & Live API
+
+```luau
+local Window = WindUI:CreateWindow({
+    Title = "My Hub",
+    LayoutMode = "NewForm",       -- "NewForm" | "Classic"
+    NavBarPosition = "Bottom",    -- "Bottom" | "Top" | "Left" | "Right"
+})
+
+-- Switch layout mode or dock edge live at runtime
+Window:SetLayoutMode("NewForm")
+Window:SetNavBarPosition("Left", true)
+
+-- Query current edge
+print(Window:GetNavBarPosition())
+```

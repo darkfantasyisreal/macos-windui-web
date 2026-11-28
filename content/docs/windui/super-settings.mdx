@@ -1,0 +1,41 @@
+---
+title: Super Settings & macOS Cursor
+description: Visual Display Theme Gallery, live Layout/Notification previews, and 64×64 Retina macOS Custom Cursor
+---
+
+![Advanced macOS System Settings & Custom Cursor](/windui/showcase/showcase-super-settings.png)
+
+## Advanced macOS System Settings
+
+Calling `Window:CreateSettingsTab()` generates a complete visual **macOS System Settings** hub automatically wired to your window:
+
+- **Live Display Theme Preview Gallery** — miniature desktop + traffic-light thumbnails for all 18 themes.
+- **Live-Morphing Layout & Topbar Stage** — visual toggle between Classic Sidebar and NewForm 4-Direction Navigate Bar.
+- **Notification Display Cards & 6-Anchor Screen Map** — compare `macOS Banner` vs `Dynamic Island` and pick `TL / TC / TR / BL / BC / BR` with an instant Test button.
+- **Toggle Style & Cursor Controls** — live switcher for `LiquidGlass` vs `Classic` toggles and full Custom Cursor customization.
+
+```luau
+Window:CreateSettingsTab({
+    Title = "Settings",
+    ShowKeybindMenu = true,
+    ShowConfigManager = true,
+})
+```
+
+## Native 64×64 macOS Custom Cursor
+
+Cross-script singleton cursor defaulting to an authentic Apple macOS Arrow that automatically morphs to `Hand` over buttons and `I-Beam` over text inputs, with full FPS `LockCenter` and touch-only safety.
+
+```luau
+WindUI:SetCustomCursor({
+    Enabled = true,
+    Preset = "MacOS", -- "MacOS" | "MacOSWhite" | "Crosshair" | "Ring" | "Custom"
+    Size = 24,        -- 16 to 40 px
+    OnlyOverUI = false,
+})
+
+-- Use any custom PNG URL or Roblox Asset ID
+WindUI:SetCursorImage("https://example.com/cursor.png")
+WindUI:SetCursorColor(Color3.fromHex("#FFFFFF"))
+WindUI:SetCursorOnlyOverUI(true)
+```

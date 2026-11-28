@@ -1,0 +1,56 @@
+---
+title: Loadstring & Quickstart
+description: Load MacOS WindUI and run live examples in Roblox Luau
+---
+
+import { getLatestVersion } from "@/lib/windui/getLatestVersion";
+import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
+import { Badge } from "@/components/ui/badge";
+import { Info } from "lucide-react";
+
+## Core Library Loadstring <Badge className="ml-1"><Info className="h-3 w-3 mr-1" />v{await getLatestVersion()}</Badge>
+
+<DynamicCodeBlock
+    lang="luau"
+    code={`local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/darkfantasyisreal/Macos-Windui/main/main.luau"))()`}
+/>
+
+## Live One-Line Showcase Demos
+
+### NewForm Full Elements Showcase
+```luau
+loadstring(game:HttpGet("https://raw.githubusercontent.com/darkfantasyisreal/Macos-Windui/main/examples/newform_full_elements.luau"))()
+```
+
+### Advanced Super Settings & Native macOS Cursor
+```luau
+loadstring(game:HttpGet("https://raw.githubusercontent.com/darkfantasyisreal/Macos-Windui/main/examples/super_settings_demo.luau"))()
+```
+
+### 4-Hub Multi-Workspace Showcase
+```luau
+loadstring(game:HttpGet("https://raw.githubusercontent.com/darkfantasyisreal/Macos-Windui/main/examples/workspace_4_full_elements.luau"))()
+```
+
+### 92-Hub Stress Test Showcase
+```luau
+loadstring(game:HttpGet("https://raw.githubusercontent.com/darkfantasyisreal/Macos-Windui/main/examples/workspace_92_hubs.luau"))()
+```
+
+## Global Setup Helpers
+
+```luau
+-- Switch toggle style globally ("LiquidGlass" | "Classic")
+WindUI:SetToggleStyle("LiquidGlass")
+
+-- Enable native 64x64 Retina macOS Custom Cursor
+WindUI:SetCustomCursor({
+    Enabled = true,
+    Preset = "MacOS", -- "MacOS" | "MacOSWhite" | "Crosshair" | "Ring" | "Custom"
+    Size = 24,
+    OnlyOverUI = false,
+})
+
+-- Switch theme live across Window, NavBar, Keybind HUD & Settings
+WindUI:SetTheme("MacOS")
+```

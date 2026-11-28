@@ -1,0 +1,32 @@
+---
+title: Spotlight ⌘K & Workspaces
+description: Cross-hub fuzzy Spotlight search and Multi-Hub Virtual Desktop Workspace Switcher
+---
+
+![Spotlight Search & Multi-Hub Virtual Workspaces](/windui/showcase/showcase-spotlight-workspaces.png)
+
+## Universal Spotlight Search (`Ctrl+K` / `Cmd+K`)
+
+Press `Ctrl+K` / `Cmd+K` (or click the magnifying glass button in the Navigate Bar or Sidebar) to launch solid-glass macOS Spotlight search across **all active and parked hubs**:
+
+- **Fuzzy abbreviation matching** — e.g. typing `ws` matches `Walk Speed`, showing `Hub › Tab › Section` breadcrumbs and live value badges (`ON`, `48`, `⇧R`).
+- **One-click deep jump** — clicking a result automatically switches Workspace if needed, unhides the Window, selects the Tab, expands any collapsed Section, scrolls into view, and triggers `Highlight()`.
+
+```luau
+Window:OpenSearch()
+Window:CloseSearch()
+Window:ToggleSearch()
+
+local matches = Window:SearchElements("ws")
+```
+
+## Multi-Hub Virtual Workspaces
+
+Running multiple `WindUI:CreateWindow()` hubs automatically registers them in the shared **Workspace Switcher** (`__WindUI_WorkspaceManager_v1`). Background hubs park at **0% CPU** and render as live miniature cards inside the frosted switcher bar.
+
+```luau
+Window:OpenWorkspaceSwitcher(true)
+Window:ToggleWorkspaceSwitcher(true)
+Window:SwitchWorkspace("Combat Suite Pro", true)
+print("Total hubs:", Window:GetWorkspaceCount())
+```

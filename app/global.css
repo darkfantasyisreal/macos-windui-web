@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-dropdown: var(--dropdown);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-brand: var(--brand);
+    --color-brand-2: var(--brand-2);
+}
+
+:root {
+    --radius: 0.625rem;
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --dropdown: oklch(1 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+
+    --background: oklch(0.968 0.004 255);
+    --foreground: oklch(0.145 0.006 260);
+
+    --brand: #007aff;
+    --brand-2: #5856d6;
+}
+
+.dark {
+    --background: #07090e;
+    --foreground: #f5f5f7;
+    --card: #12151e;
+    --card-foreground: #f5f5f7;
+    --popover: #141720;
+    --popover-foreground: #f5f5f7;
+    --dropdown: #181b25;
+    --primary: #f5f5f7;
+    --primary-foreground: #090b10;
+    --secondary: #1a1d26;
+    --secondary-foreground: #f5f5f7;
+    --muted: #1b1f2a;
+    --muted-foreground: #9da3b2;
+    --accent: #1d212d;
+    --accent-foreground: #f5f5f7;
+    --destructive: #ff453a;
+    --border: rgb(255 255 255 / 10%);
+    --input: rgb(255 255 255 / 14%);
+    --ring: #0a84ff;
+    --chart-1: #0a84ff;
+    --chart-2: #30d158;
+    --chart-3: #ff9f0a;
+    --chart-4: #bf5af2;
+    --chart-5: #ff453a;
+    --sidebar: #10131b;
+    --sidebar-foreground: #f5f5f7;
+    --sidebar-primary: #0a84ff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #1a1e29;
+    --sidebar-accent-foreground: #f5f5f7;
+    --sidebar-border: rgb(255 255 255 / 9%);
+    --sidebar-ring: #0a84ff;
+
+    --brand: #0a84ff;
+    --brand-2: #5e5ce6;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        scroll-behavior: smooth;
+        color-scheme: light dark;
+    }
+    body {
+        @apply bg-background text-foreground;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+    pre,
+    code {
+        tab-size: 4;
+    }
+}
+
+* {
+    @apply box-border!;
+}
+
+#nd-home-layout {
+    @apply pt-0!;
+}
+
+#nd-tocnav,
+#nd-subnav {
+    border: 0;
+    background: transparent;
+}
+
+#nd-subnav button svg,
+#nd-nav button svg {
+    opacity: 0.5;
+}
+
+#nd-tocnav,
+#nd-sidebar {
+    display: none;
+}
+
+#nd-docs-layout main > div {
+    width: 100%;
+}
+
+.mac-glass {
+    background: rgb(255 255 255 / 0.78);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgb(0 0 0 / 0.08);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.85);
+}
+
+.dark .mac-glass {
+    background: rgb(24 26 34 / 0.78);
+    border: 1px solid rgb(255 255 255 / 0.13);
+    box-shadow: 0 14px 36px rgb(0 0 0 / 0.48), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.mac-snap-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.mac-snap-row::-webkit-scrollbar {
+    display: none;
+}
+.mac-snap-row > * {
+    scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .marquee-content {
+        animation: none !important;
+    }
+}
+
+.active {
+    @apply h-dvh;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.show-item {
+    animation: fadeUp 0.2s ease forwards;
+}
+
+@layer utilities {
+    .scale-in {
+        transform: scale(1);
+    }
+    .scale-out {
+        transform: scale(0.75);
+    }
+}
+
+.fd-codeblock {
+    @apply dark:bg-white/5 bg-white dark:border-0 border border-black/10 rounded-[20px] relative overflow-visible;
+}
+
+.fd-codeblock button {
+    @apply rounded-full h-8 w-8 absolute top-1 right-1 bg-secondary/30 backdrop-blur-sm;
+}
+
+.fd-codeblock button svg {
+    @apply h-4 w-4 opacity-60;
+}
+
+.fd-codeblock div button {
+    @apply relative top-0 right-0 bg-transparent backdrop-blur-none;
+}
+.fd-codeblock div:has(button) {
+    @apply py-1 px-3 border-b border-black/10 dark:border-white/5 rounded-t-[20px] dark:bg-black/10!;
+}
+.fd-codeblock div div:has(svg) {
+    @apply w-auto;
+}
+
+.fd-codeblock pre {
+    @apply px-3.5 py-2.5;
+}
+
+.fd-codeblock [data-radix-scroll-area-viewport] {
+    overflow-y: hidden !important;
+    overflow-x: auto !important;
+}
+
+.fd-codeblock [data-radix-scroll-area-viewport] > div {
+    display: block !important;
+}
+
+.fd-codeblock pre {
+    overflow-y: auto !important;
+    max-height: 600px;
+}
+
+.prose div:has(div):has(.fd-codeblock) {
+    @apply border-0 rounded-[20px];
+}
+
+.prose
+    div.flex.flex-col.overflow-hidden.rounded-xl.border.bg-fd-card.my-4:has(
+        div.flex.flex-row.items-end.gap-4.overflow-x-auto.bg-fd-secondary.px-4.text-fd-muted-foreground
+    ):has(.fd-codeblock)
+    .fd-codeblock
+    button {
+    @apply absolute -top-9 bg-transparent;
+}
+
+.prose
+    div.flex.flex-col.overflow-hidden.rounded-xl.border.bg-fd-card.my-4:has(
+        div.flex.flex-row.items-end.gap-4.overflow-x-auto.bg-fd-secondary.px-4.text-fd-muted-foreground
+    ):has(.fd-codeblock)
+    .fd-codeblock {
+    @apply rounded-t-none;
+}
+
+.prose
+    > div
+    > div.flex.flex-row.items-end.gap-4.overflow-x-auto.bg-fd-secondary.px-4.text-fd-muted-foreground {
+    @apply h-10 border-b border-black/10 dark:border-white/5  dark:bg-black/10 bg-transparent;
+}
+
+.prose
+    > div
+    > div.flex.flex-row.items-end.gap-4.overflow-x-auto.bg-fd-secondary.px-4.text-fd-muted-foreground
+    button {
+    @apply py-[9px];
+}
+
+.prose
+    > div:has(
+        div.flex.flex-row.items-end.gap-4.overflow-x-auto.bg-fd-secondary.px-4.text-fd-muted-foreground
+    ) {
+    @apply dark:bg-white/5 bg-black/5 border border-black/10;
+}
+
+.\@container {
+    @apply max-sm:flex-col flex flex-row items-stretch gap-[2px] rounded-[20px] h-auto p-0 mb-4;
+}
+.\@container a {
+    @apply dark:bg-white/5 bg-white border border-black/10 dark:border-0 rounded-[20px] flex-1 w-auto text-balance py-3 px-3.5 dark:hover:bg-white/10 hover:bg-black/10;
+}
+
+.\@container:has(a:nth-child(2)):not(:has(a:nth-child(3))) a:first-child {
+    @apply max-sm:rounded-b-none sm:rounded-r-none;
+}
+
+.\@container:has(a:nth-child(2)):not(:has(a:nth-child(3))) a:last-child {
+    @apply max-sm:rounded-t-none sm:rounded-l-none;
+}
+
+.\@container p {
+    @apply text-balance;
+}
+
+h1 {
+    @apply text-3xl font-semibold;
+}
+h2 {
+    @apply text-2xl font-semibold;
+}
+h3 {
+    @apply text-xl font-semibold;
+}
+h4 {
+    @apply text-lg font-medium;
+}
+h5 {
+    @apply text-sm font-medium;
+}
+
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+}
+
+.marquee-content {
+    display: flex;
+    width: max-content;
+    animation: scroll linear infinite;
+}
+
+.marquee-content > div {
+    flex-shrink: 0;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+#nd-docs-layout
+    > div
+    > main
+    > div
+    > div
+    > div.border-b.border-black\/10.dark\:border-white\/5.p-6.md\:p-8.xl\:px-14.xl\:mx-auto.max-w-280.flex.flex-col.gap-2 {
+    @apply max-w-[1120px] px-8 md:px-8 xl:px-12;
+}
+/* 
+#nd-page > article > div.prose.p-0.m-0.top-0 > div > div::before {
+    @apply w-6 h-6 translate-x-1/2 -left-6;
+}
+*/
