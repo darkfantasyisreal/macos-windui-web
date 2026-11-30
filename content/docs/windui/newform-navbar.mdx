@@ -1,17 +1,17 @@
 ---
-title: 4-Direction Navigate Bar & EdgeHandle
-description: Zero-CanvasGroup Tahoe 26 3-island glass dock and draggable EditableImage bezel handles
+title: 4-Edge Navigate Bar & EdgeHandle
+description: Floating NewForm navigation bar across all 4 edges with draggable bezel pull-handles
 ---
 
-![4-Direction Navigate Bar & Curved EdgeHandle](/windui/showcase/showcase-navbar-4dir.png)
+![4-Edge Navigate Bar & EdgeHandle](/windui/showcase/showcase-navbar-4dir.png)
 
 ## Overview
 
-**NewForm Mode** replaces classic window chrome with a frameless macOS Sequoia canvas, a top-center 3-dot window handle (`• • •`), and a symmetric **3-Island Clean Satin-Crystal Navigate Bar** dockable to all 4 screen edges (`Bottom`, `Top`, `Left`, `Right`).
+**NewForm Mode** replaces the Classic topbar and sidebar with a frameless window, a top-center window handle (`• • •`), and a floating 3-island Navigate Bar that docks to `Bottom`, `Top`, `Left`, or `Right`.
 
-- **Zero `CanvasGroup`s** on every dock island and handle — eliminating GPU FBO reallocation stutter during open/close.
-- **0.0% Idle CPU** — `RenderStepped` automatically pauses when lens motion settles.
-- **Draggable Curved `EdgeHandle`** — synthesized via `EditableImage` (with automatic 4× Retina PNG fallback). Hold `0.16s` or slide sideways along the screen bezel; sliding within `54px` of any corner organically morphs the handle into a **Quarter-Corner Curved Ear** with a `±45°` diagonal chevron.
+- **Plain `Frame` rendering**: Avoids `CanvasGroup` reallocation stutter when opening or closing the dock.
+- **Idle loop pausing**: `RenderStepped` disconnects once animations settle.
+- **Draggable `EdgeHandle`**: Uses `EditableImage` (with PNG fallback when restricted). Hold `0.16s` or drag along the screen edge; moving within `54px` of a corner snaps it into a 45° corner tab.
 
 ## Configuration & Live API
 
@@ -22,7 +22,7 @@ local Window = WindUI:CreateWindow({
     NavBarPosition = "Bottom",    -- "Bottom" | "Top" | "Left" | "Right"
 })
 
--- Switch layout mode or dock edge live at runtime
+-- Switch layout mode or dock edge at runtime
 Window:SetLayoutMode("NewForm")
 Window:SetNavBarPosition("Left", true)
 

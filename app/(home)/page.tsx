@@ -68,10 +68,9 @@ export default function HomePage() {
                         Native macOS interface for Roblox scripts.
                     </h1>
                     <p className="mt-4 text-base sm:text-[17px] text-muted-foreground leading-relaxed max-w-2xl">
-                        MacOS WindUI brings clean Sequoia &amp; Tahoe 26 design to Roblox Luau —
-                        with Liquid Glass switches, a 4-direction Navigate Bar, draggable curved
-                        EdgeHandles, Spotlight search, Multi-Hub Workspaces, and a compact 204px
-                        Keybind HUD.
+                        MacOS WindUI is a macOS-styled fork of WindUI for Roblox Luau. It includes
+                        Classic Sidebar and NewForm floating NavBar layouts, quick search, a
+                        multi-hub workspace switcher, notifications, and a keybind HUD.
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -147,27 +146,27 @@ export default function HomePage() {
                 {/* Modest factual specifications bar */}
                 <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-border text-sm">
                     <div>
-                        <dt className="text-xs text-muted-foreground">Startup &amp; Idle</dt>
+                        <dt className="text-xs text-muted-foreground">Idle Overhead</dt>
                         <dd className="mt-0.5 font-semibold text-foreground">
-                            ~0.25s load · 0.0% idle CPU
+                            Idle loops pause automatically
                         </dd>
                     </div>
                     <div>
-                        <dt className="text-xs text-muted-foreground">Rendering</dt>
+                        <dt className="text-xs text-muted-foreground">Layouts</dt>
                         <dd className="mt-0.5 font-semibold text-foreground">
-                            0 CanvasGroups on NavBar &amp; HUD
+                            Classic Sidebar &amp; 4-Edge NavBar
                         </dd>
                     </div>
                     <div>
                         <dt className="text-xs text-muted-foreground">Icons &amp; Themes</dt>
                         <dd className="mt-0.5 font-semibold text-foreground">
-                            18,200+ Icons · 18 Built-in Themes
+                            Offline icon packs · 18 themes
                         </dd>
                     </div>
                     <div>
-                        <dt className="text-xs text-muted-foreground">Compatibility</dt>
+                        <dt className="text-xs text-muted-foreground">Platforms</dt>
                         <dd className="mt-0.5 font-semibold text-foreground">
-                            PC &amp; Mobile Executors (Luau)
+                            Desktop &amp; mobile executors (Luau)
                         </dd>
                     </div>
                 </dl>

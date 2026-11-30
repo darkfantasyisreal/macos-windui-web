@@ -27,9 +27,9 @@ export default function WindUIPage() {
                             MacOS WindUI
                         </h1>
                         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                            A focused Apple macOS Sequoia &amp; Tahoe 26 edition of WindUI —
-                            engineered for zero-lag native frames, Liquid Glass controls, 4-direction
-                            Navigate Bars, Spotlight ⌘K search, and Multi-Hub Workspaces.
+                            A macOS-styled fork of WindUI for Roblox Luau with Classic and NewForm
+                            layouts, quick search, multi-hub workspaces, themes, and desktop/mobile
+                            auto-scaling.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2">

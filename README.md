@@ -1,6 +1,6 @@
 # MacOS WindUI Web
 
-Official documentation, live interactive showcase, and browser playground for **[MacOS WindUI](https://github.com/darkfantasyisreal/Macos-Windui)** — an Apple macOS Tahoe 26 & Sequoia UI library for Roblox Luau.
+Official documentation, examples, and browser playground for **[MacOS WindUI](https://github.com/darkfantasyisreal/Macos-Windui)**, a macOS-styled UI library for Roblox Luau.
 
 - **Live Website:** https://darkfantasyisreal.github.io/macos-windui-web/
 - **Library Repo:** https://github.com/darkfantasyisreal/Macos-Windui

@@ -13,51 +13,51 @@ export default function features() {
     return [
         {
             Icon: Sparkles,
-            Title: "Tahoe 26 Liquid Glass",
+            Title: "Glass & Classic Controls",
             Description:
-                "32-frame ray-traced curved refraction toggles, 4× crystal Fresnel optics, and spotless satin-crystal 3-island docks.",
+                "Animated glass toggles and sliders with live switching back to Classic style, plus checkboxes, dropdowns, and colorpickers.",
         },
         {
             Icon: Layers,
-            Title: "4-Direction Navigate Bar",
+            Title: "4-Edge Navigate Bar",
             Description:
-                "Dock cleanly to Bottom, Top, Left, or Right with zero CanvasGroups, 0.0% idle CPU, and draggable quarter-corner EdgeHandles.",
+                "Dock the floating NewForm bar to Bottom, Top, Left, or Right with draggable edge pull-handles.",
         },
         {
             Icon: Search,
-            Title: "Spotlight Search (⌘K)",
+            Title: "Quick Search (⌘K)",
             Description:
-                "Instant fuzzy search across active and parked hubs, tabs, collapsed sections, and live control values.",
+                "Fuzzy search across open and background hubs, tabs, collapsed sections, and current control values.",
         },
         {
             Icon: Cpu,
             Title: "Multi-Hub Workspaces",
             Description:
-                "Virtual Desktop switcher managing 90+ independent hubs simultaneously with 0% CPU when parked.",
+                "Switch between multiple running WindUI scripts from one bar while background windows stay paused.",
         },
         {
             Icon: SlidersHorizontal,
-            Title: "Advanced System Settings",
+            Title: "Built-in Settings Tab",
             Description:
-                "Visual Display Theme Gallery, live Layout/Topbar morph stage, Notification 6-anchor map, and config profiles.",
+                "Theme previews, layout and NavBar switching, notification position picker, and config profile management.",
         },
         {
             Icon: MousePointer2,
-            Title: "Native macOS Cursor",
+            Title: "Custom Cursor",
             Description:
-                "64×64 Retina Apple Arrow with automatic Hand & I-Beam morphing plus custom PNG URL and rbxassetid:// support.",
+                "macOS arrow, hand, and I-beam pointer presets with custom PNG URL and rbxassetid:// support.",
         },
         {
             Icon: Command,
-            Title: "Compact 204px Keybind HUD",
+            Title: "Keybind HUD",
             Description:
-                "Zero-slop macOS utility HUD with Magic Keyboard keycaps, All/Active filter, right-click clear, and smooth collapse.",
+                "Compact floating keybind list with All/Active filter, right-click clear, and collapsible header.",
         },
         {
             Icon: Palette,
-            Title: "18,200+ Icons & 18 Themes",
+            Title: "Offline Icons & 18 Themes",
             Description:
-                "Bundled Apple SF Symbols 7, Lucide, and Solar icons with zero-AST sub-0.5s startup and adaptive Dark/Light themes.",
+                "Bundled Lucide, SF Symbols, and Solar icon packs with 18 dark and light themes.",
         },
     ];
 }

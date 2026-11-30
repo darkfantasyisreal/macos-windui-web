@@ -1,16 +1,16 @@
 ---
-title: Spotlight ⌘K & Workspaces
-description: Cross-hub fuzzy Spotlight search and Multi-Hub Virtual Desktop Workspace Switcher
+title: Quick Search (⌘K) & Workspaces
+description: Cross-hub fuzzy search overlay and multi-hub Workspace Switcher
 ---
 
-![Spotlight Search & Multi-Hub Virtual Workspaces](/windui/showcase/showcase-spotlight-workspaces.png)
+![Quick Search & Workspaces](/windui/showcase/showcase-spotlight-workspaces.png)
 
-## Universal Spotlight Search (`Ctrl+K` / `Cmd+K`)
+## Quick Search (`Ctrl+K` / `Cmd+K`)
 
-Press `Ctrl+K` / `Cmd+K` (or click the magnifying glass button in the Navigate Bar or Sidebar) to launch solid-glass macOS Spotlight search across **all active and parked hubs**:
+Press `Ctrl+K` / `Cmd+K` (or click the search button in the topbar, sidebar, or NavBar) to search across all active and parked hubs:
 
-- **Fuzzy abbreviation matching** — e.g. typing `ws` matches `Walk Speed`, showing `Hub › Tab › Section` breadcrumbs and live value badges (`ON`, `48`, `⇧R`).
-- **One-click deep jump** — clicking a result automatically switches Workspace if needed, unhides the Window, selects the Tab, expands any collapsed Section, scrolls into view, and triggers `Highlight()`.
+- **Fuzzy matching**: Typing `ws` matches `Walk Speed`, displaying `Hub › Tab › Section` breadcrumbs and current value badges (`ON`, `48`, `⇧R`).
+- **Jump to control**: Selecting a result switches hubs if needed, unhides the window, opens the tab, expands collapsed sections, scrolls to the element, and highlights it.
 
 ```luau
 Window:OpenSearch()
@@ -20,9 +20,9 @@ Window:ToggleSearch()
 local matches = Window:SearchElements("ws")
 ```
 
-## Multi-Hub Virtual Workspaces
+## Multi-Hub Workspaces
 
-Running multiple `WindUI:CreateWindow()` hubs automatically registers them in the shared **Workspace Switcher** (`__WindUI_WorkspaceManager_v1`). Background hubs park at **0% CPU** and render as live miniature cards inside the frosted switcher bar.
+Multiple `WindUI:CreateWindow()` instances automatically register in the shared **Workspace Switcher** (`__WindUI_WorkspaceManager_v1`). Only one hub renders at a time while background hubs stay paused with their flags and callbacks preserved.
 
 ```luau
 Window:OpenWorkspaceSwitcher(true)

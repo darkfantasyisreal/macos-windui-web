@@ -1,30 +1,30 @@
 ---
 title: About MacOS WindUI
-description: Native Apple macOS Tahoe 26 & Sequoia UI library for Roblox Luau
+description: macOS-styled UI library for Roblox Luau
 ---
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Sparkles } from "lucide-react";
 
-![MacOS WindUI Hero Showcase](/windui/main-banner.png)
+![MacOS WindUI Preview](/windui/main-banner.png)
 
 # MacOS WindUI
 
-**MacOS WindUI** is an Apple macOS Tahoe 26 & Sequoia–engineered fork of WindUI for Roblox Luau — built around zero-slop glass optics, zero-`CanvasGroup` performance, and desktop-grade ergonomics across both PC and mobile executors.
+**MacOS WindUI** is a macOS-styled fork of WindUI for Roblox Luau, supporting both desktop and mobile executors.
 
-## Flagship Features
+## Features
 
-- **4-Direction Satin-Crystal Navigate Bar & Curved `EdgeHandle`** — Dock the 3-island glass bar to `Bottom`, `Top`, `Left`, or `Right` at **0.0% idle CPU**, with draggable `EditableImage` bezel notches that morph into 45° quarter-corner ears.
-- **Tahoe 26 Liquid Glass Toggle** — 32-frame ray-traced curved refraction spritesheet + spotless 4× crystal Fresnel lens (`0%` center haze), with live `"LiquidGlass"` / `"Classic"` switching.
-- **Advanced macOS System Settings & Native Custom Cursor** — Live Display Theme Preview Gallery, morphing Topbar/NavBar stage, 6-Anchor Notification Map, and a 64×64 Retina macOS Arrow/Hand/I-Beam cursor supporting custom URLs.
-- **Spotlight Search (`⌘K`) & Multi-Hub Virtual Workspaces** — Run 90+ independent hubs cleanly at `0%` parked CPU and fuzzy-jump straight to any element across workspaces.
-- **Compact `204px` Keybind HUD** — Zero-`CanvasGroup` floating utility panel with SF Symbols, Magic Keyboard keycaps, borderless `All`/`Active` filter, and right-click clear.
+- **4-Edge Navigate Bar & `EdgeHandle`**: Dock the floating NewForm bar to `Bottom`, `Top`, `Left`, or `Right` using plain `Frame` elements (no `CanvasGroup` overhead), with draggable bezel pull-handles that snap into corners.
+- **Glass & Classic Toggles**: Switch live between `"LiquidGlass"` and `"Classic"` toggle styles, plus checkboxes, sliders, dropdowns, and colorpickers.
+- **Built-in Settings Tab & Custom Cursor**: Theme preview gallery for all 18 built-in themes, live layout/NavBar switcher, 6-corner notification picker, config profiles, and optional macOS cursor presets with custom image support.
+- **Quick Search (`⌘K`) & Multi-Hub Workspaces**: Run multiple hubs together while background hubs stay paused, and fuzzy-jump to any element across windows.
+- **Keybind HUD**: Compact draggable panel listing active and bound shortcuts with an `All`/`Active` filter and right-click clear (hidden by default on touch-only mobile).
 
 <Alert className="bg-blue-500/10 dark:bg-blue-500/15 text-blue-700 dark:text-blue-200 border border-blue-500/25 rounded-[20px]">
     <Sparkles className="h-4 w-4" />
     <AlertTitle>Quick Loadstring</AlertTitle>
     <AlertDescription className="[&_p]:m-0">
-        Load the latest build directly from <code>darkfantasyisreal/Macos-Windui</code> via the{" "}
+        Load the latest build from <code>darkfantasyisreal/Macos-Windui</code> via the{" "}
         [Loadstring guide](/docs/windui/loadstring).
     </AlertDescription>
 </Alert>

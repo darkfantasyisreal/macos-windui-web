@@ -13,18 +13,18 @@ export interface ShowcaseItem {
 export const SHOWCASES: ShowcaseItem[] = [
     {
         id: "navbar-4dir",
-        eyebrow: "NewForm · Zero CanvasGroup",
-        title: "4-Direction Navigate Bar & Curved EdgeHandle",
+        eyebrow: "NewForm Layout",
+        title: "4-Edge Navigate Bar & EdgeHandle",
         subtitle:
-            "Dock the 3-island Tahoe 26 satin-crystal dock to Bottom, Top, Left, or Right. Slide the curved EditableImage handle along any bezel and watch it organically morph into a 45° quarter-corner ear.",
+            "Dock the floating NewForm bar to Bottom, Top, Left, or Right. Drag the curved edge handle along the bezel or into a corner to keep it out of the way.",
         image: "/windui/showcase/showcase-navbar-4dir.png",
-        alt: "MacOS WindUI 4-Direction Navigate Bar and EditableImage Curved EdgeHandle",
+        alt: "MacOS WindUI 4-Edge Navigate Bar and EdgeHandle",
         docsHref: "/docs/windui/newform-navbar",
         highlights: [
-            "Zero CanvasGroup FBOs & 0.0% idle RenderStepped CPU",
-            "Axis-locked drag along screen edge + auto quarter-corner ear morph",
-            "Single-pass sidebar relayout eliminating collapse stutter",
-            "4× Retina PNG fallback (5 KB) when EditableImage is restricted",
+            "Renders with plain Frames (no CanvasGroup FBO overhead)",
+            "RenderStepped loop pauses when animations settle",
+            "Axis-locked edge drag with corner snapping",
+            "Automatic PNG fallback when EditableImage is unavailable",
         ],
         snippet: `local Window = WindUI:CreateWindow({
     Title = "My Hub",
@@ -35,42 +35,42 @@ Window:SetNavBarPosition("Left", true)`,
     },
     {
         id: "liquid-glass-toggle",
-        eyebrow: "Tahoe 26 Optics · 32-Frame Refraction",
-        title: "Liquid Glass Toggle & Sequoia Inset Controls",
+        eyebrow: "Controls",
+        title: "Glass Toggle & Grouped Sections",
         subtitle:
-            "Ray-traced 32-frame curved optical waist refraction layered under a spotless 4× crystal Fresnel droplet lens (0% center haze), paired with authentic macOS Sequoia grouped inset sections.",
+            "Animated glass switches paired with Classic switches, checkboxes, sliders, segmented controls, and grouped section cards.",
         image: "/windui/showcase/showcase-liquid-glass-toggle.png",
-        alt: "MacOS WindUI Tahoe 26 Liquid Glass Toggle and Sequoia Controls",
+        alt: "MacOS WindUI Toggle and Section Controls",
         docsHref: "/docs/windui/toggle",
         highlights: [
-            "32-frame pure-white alpha mask live-tinted to any Dark or Light theme",
-            "1.500:1 crystal Fresnel glass lens with 60 FPS tap flight sweep",
-            "Live global switching between LiquidGlass and Classic Sequoia",
-            "Refractive capsule Slider thumbs, NSPopUpButton & NSSegmentedControl",
+            "Tinted to match dark and light themes automatically",
+            "Live switching between LiquidGlass and Classic toggle styles",
+            "Supports inline keybinds and draggable floating pin buttons",
+            "Includes single and dual-thumb RangeSliders",
         ],
         snippet: `WindUI:SetToggleStyle("LiquidGlass") -- or "Classic"
 
 Section:Toggle({
-    Title = "Tahoe 26 Liquid Glass",
-    Desc = "Curved optical refraction & live drag bloom",
+    Title = "Auto Farm",
+    Desc = "Enable farming loop",
     Value = true,
     Callback = function(v) end,
 })`,
     },
     {
         id: "super-settings",
-        eyebrow: "Visual System Preferences · 64×64 Cursor",
-        title: "Advanced System Settings & Native macOS Cursor",
+        eyebrow: "Settings & Cursor",
+        title: "Built-in Settings Tab & Custom Cursor",
         subtitle:
-            "Upgrade your Settings tab into a visual macOS System Settings hub with a live Display Theme Preview Gallery, morphing Topbar/NavBar stage, 6-Anchor Notification Map, and 64×64 Retina macOS Custom Cursor.",
+            "Add a full Settings tab with theme previews, layout switcher, notification anchor picker, config manager, and optional custom cursor.",
         image: "/windui/showcase/showcase-super-settings.png",
-        alt: "MacOS WindUI Advanced System Settings and Native macOS Custom Cursor",
+        alt: "MacOS WindUI Settings Tab and Custom Cursor",
         docsHref: "/docs/windui/super-settings",
         highlights: [
-            "Live Display Theme thumbnails for all 18 built-in themes",
-            "Live-morphing Layout & 4-Direction Navigate Bar preview stage",
-            "macOS Banner vs Dynamic Island cards + 6-Anchor Screen Position Map",
-            "Native macOS Arrow/Hand/I-Beam cursor + custom PNG URL & rbxassetid://",
+            "Visual theme picker covering all 18 built-in themes",
+            "Live Classic Sidebar / NewForm NavBar switcher",
+            "Banner vs Dynamic Island toggle and 6-corner anchor picker",
+            "Arrow, hand, and I-beam cursor presets plus custom image URLs",
         ],
         snippet: `WindUI:SetCustomCursor({
     Enabled = true,
@@ -83,67 +83,67 @@ Window:CreateSettingsTab({ Title = "Settings" })`,
     },
     {
         id: "spotlight-workspaces",
-        eyebrow: "Cross-Hub Virtual Desktops · ⌘K",
-        title: "Universal Spotlight Search & Multi-Hub Workspaces",
+        eyebrow: "Search & Multi-Hub",
+        title: "Quick Search (⌘K) & Workspaces",
         subtitle:
-            "Run multiple independent hubs side-by-side inside the macOS Virtual Desktop Workspace Switcher at 0% parked CPU, and press Ctrl+K / Cmd+K to fuzzy-jump straight to any element across hubs.",
+            "Run multiple WindUI hubs at once in the Workspace Switcher while background windows pause, and press Ctrl+K / Cmd+K to jump to any control across hubs.",
         image: "/windui/showcase/showcase-spotlight-workspaces.png",
-        alt: "MacOS WindUI Spotlight Search and Multi-Hub Virtual Workspaces",
+        alt: "MacOS WindUI Search Overlay and Workspace Switcher",
         docsHref: "/docs/windui/spotlight-workspaces",
         highlights: [
-            "Tested at 92+ concurrent hubs with live search & instant switching",
-            "Fuzzy abbreviation matching (e.g. 'ws' -> Walk Speed) with breadcrumbs",
-            "Auto-switches workspace, opens tab, expands collapsed sections & highlights",
-            "Keyboard navigation (↑/↓/↵/Esc) + mobile-friendly Spotlight button",
+            "Only one hub renders at a time; parked hubs preserve state",
+            "Fuzzy matching (e.g. 'ws' -> Walk Speed) with tab breadcrumbs",
+            "Automatically switches hub, opens tab, and expands collapsed sections",
+            "Keyboard navigation (↑/↓/↵/Esc) plus topbar and NavBar buttons",
         ],
-        snippet: `Window:OpenSearch()            -- or press Ctrl+K / Cmd+K
-Window:ToggleWorkspaceSwitcher() -- view & switch running hubs
+        snippet: `Window:OpenSearch()              -- or press Ctrl+K / Cmd+K
+Window:ToggleWorkspaceSwitcher() -- switch between running hubs
 local hits = Window:SearchElements("ws")`,
     },
     {
         id: "keybind-hud",
-        eyebrow: "Compact 204px HUD · Dynamic Island",
-        title: "Compact Keybind Menu HUD & Notifications",
+        eyebrow: "HUD & Alerts",
+        title: "Keybind HUD & Notifications",
         subtitle:
-            "Ultra-clean 204px floating macOS Tahoe 26 Keybind HUD with zero CanvasGroups, SF Symbols, Magic Keyboard keycaps, right-click clear, and adaptive Dynamic Island & glass banner notifications.",
+            "Compact draggable keybind list showing bound shortcuts and active states, alongside macOS banner and Dynamic Island notifications.",
         image: "/windui/showcase/showcase-keybind-hud.png",
-        alt: "MacOS WindUI Compact 204px Keybind HUD and Dynamic Island Notifications",
+        alt: "MacOS WindUI Keybind HUD and Notifications",
         docsHref: "/docs/windui/keybind",
         highlights: [
-            "204px compact footprint, 28px draggable titlebar, 23px transparent rows",
-            "Magic Keyboard keycaps (⇧R, Tab, 1, MB1, —) + right-click clear",
-            "Borderless All / Active filter, smooth collapse strip & NavBar sync",
-            "Dynamic Island pill & macOS glass banner notifications with 6 anchors",
+            "204px draggable panel with collapsible header",
+            "Short keycap labels (⇧R, Tab, MB1) and right-click to clear",
+            "All / Active filter toggle; hidden by default on touch-only mobile",
+            "Banner and Dynamic Island notifications across 6 screen anchors",
         ],
         snippet: `Window:CreateKeybindMenu({ Visible = true })
 
 WindUI:Notify({
     Title = "Config Saved",
     Content = "5 keybinds synced to profile",
-    Style = "DynamicIsland", -- or "Banner"
+    Style = "DynamicIsland", -- or "MacOS"
     Position = "TopCenter",
     Duration = 3,
 })`,
     },
     {
         id: "themes-suite",
-        eyebrow: "18 Built-In Palettes · Custom Gradients",
-        title: "18+ Adaptive Dark & Light macOS Themes",
+        eyebrow: "18 Themes",
+        title: "Dark & Light Themes",
         subtitle:
-            "Switch live between MacOS, MacOSLight, Dark, Light, Midnight, Rose, Emerald, Monokai Pro, Violet, Cotton Candy, and more — every glass surface, shadow, cursor, and toggle adapts instantly.",
+            "Switch at runtime between MacOS, MacOSLight, Dark, Light, Midnight, Rose, Emerald, Monokai Pro, Violet, and more, or register custom themes.",
         image: "/windui/main-banner-2.png",
-        alt: "MacOS WindUI 18 Built-In Dark and Light Themes Showcase",
+        alt: "MacOS WindUI Built-In Dark and Light Themes",
         docsHref: "/docs/windui/themes",
         highlights: [
-            "18 curated Dark & Light themes with crisp Apple HIG contrast",
-            "Zero-lag live theme reactivity across Window, NavBar, HUD & Settings",
-            "Custom themes & multi-stop gradients via WindUI:AddTheme()",
-            "Full config persistence across game sessions",
+            "18 built-in dark and light palettes",
+            "Live theme updates across windows, NavBar, HUD, and notifications",
+            "Custom palettes and gradients via WindUI:AddTheme()",
+            "Saved automatically with config profiles",
         ],
-        snippet: `WindUI:SetTheme("MacOS") -- "Dark", "Light", "Midnight", "Rose", "Emerald"...
+        snippet: `WindUI:SetTheme("MacOS") -- "MacOSLight", "Dark", "Light", "Midnight"...
 
 WindUI:AddTheme({
-    Name = "ObsidianGlass",
+    Name = "Obsidian",
     Accent = Color3.fromHex("#0A84FF"),
     Background = Color3.fromHex("#0E1016"),
     Text = Color3.fromHex("#F5F5F7"),
